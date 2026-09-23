@@ -1,1 +1,36 @@
-{"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"device-streaming-33c22405","configurations":{"android":"1:716870661516:android:7c266c619ba795a68d52a9","web":"1:716870661516:web:275c204deb4d76298d52a9"}}},"android":{"default":{"projectId":"device-streaming-33c22405","appId":"1:716870661516:android:7c266c619ba795a68d52a9","fileOutput":"android/app/google-services.json"}}}},"firestore":{"rules":"firestore.rules"}}
+{
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "device-streaming-33c22405",
+          "configurations": {
+            "android": "1:716870661516:android:7c266c619ba795a68d52a9",
+            "web": "1:716870661516:web:275c204deb4d76298d52a9"
+          }
+        }
+      },
+      "android": {
+        "default": {
+          "projectId": "device-streaming-33c22405",
+          "appId": "1:716870661516:android:7c266c619ba795a68d52a9",
+          "fileOutput": "android/app/google-services.json"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "target": "whattodo",
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

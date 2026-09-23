@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "device-streaming-33c22405"
+  },
+  "targets": {
+    "device-streaming-33c22405": {
+      "hosting": {
+        "whattodo": [
+          "getwhattodo"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

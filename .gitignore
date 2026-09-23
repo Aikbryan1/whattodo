@@ -59,3 +59,6 @@ firebase-adminsdk*.json
 **/.gradle/
 
 **/build/reports/
+
+# Firebase local cache
+.firebase/
