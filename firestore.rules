@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/tasks/{taskId} {
+      allow read: if signedInAs(userId);
+      allow create, update: if signedInAs(userId)
+        && request.resource.data.taskId == taskId;
+      allow delete: if signedInAs(userId);
+    }
+
+    match /users/{userId}/metadata/{documentId} {
+      allow read, write: if signedInAs(userId);
+    }
+  }
+
+  function signedInAs(userId) {
+    return request.auth != null && request.auth.uid == userId;
+  }
+}

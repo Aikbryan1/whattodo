@@ -1,0 +1,16 @@
+name: smart_reminders
+description: Android app selection and best-effort critical reminder launches for WhatToDo.
+version: 0.0.1
+publish_to: none
+environment:
+  sdk: ^3.12.2
+  flutter: '>=3.3.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.example.whattodo.smartreminders
+        pluginClass: SmartRemindersPlugin
