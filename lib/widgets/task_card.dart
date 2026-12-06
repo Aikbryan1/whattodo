@@ -138,6 +138,10 @@ class TaskCard extends StatelessWidget {
                               ),
                             ),
                           ],
+
+                          const SizedBox(height: 4),
+
+                          _buildMetaRow(context, colorScheme),
                         ],
                       ),
                     ),
@@ -270,6 +274,8 @@ class TaskCard extends StatelessWidget {
             ),
           ),
         ],
+        const SizedBox(height: 4),
+        _buildMetaRow(context, colorScheme),
         const Spacer(),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -308,6 +314,104 @@ class TaskCard extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Widget _buildMetaRow(BuildContext context, ColorScheme colorScheme) {
+    return Row(
+      children: [
+        if (task.priority != TaskPriority.normal) ...[
+          Icon(
+            task.priority == TaskPriority.critical
+                ? Icons.error_outline
+                : Icons.flag_outlined,
+            size: 14,
+            color: task.priority == TaskPriority.critical
+                ? colorScheme.error
+                : colorScheme.tertiary,
+          ),
+
+          const SizedBox(width: 4),
+
+          Text(
+            task.priority.label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: task.priority == TaskPriority.critical
+                  ? colorScheme.error
+                  : colorScheme.tertiary,
+            ),
+          ),
+
+          const SizedBox(width: 10),
+        ],
+
+        Icon(
+          Icons.event_outlined,
+          size: 14,
+          color: colorScheme.onSurfaceVariant,
+        ),
+
+        const SizedBox(width: 4),
+
+        Flexible(
+          child: Text(
+            'Due ${_formatDueDate(task.dueDate)}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12,
+              color: colorScheme.onSurfaceVariant.withValues(
+                alpha: task.completed ? 0.5 : 1.0,
+              ),
+            ),
+          ),
+        ),
+
+        if (task.recurrenceUnit != 'none') ...[
+          const SizedBox(width: 10),
+
+          Tooltip(
+            message: 'This task repeats',
+            child: Icon(
+              Icons.repeat,
+              size: 14,
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  String _formatDueDate(DateTime dueDate) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final dueDay = DateTime(dueDate.year, dueDate.month, dueDate.day);
+    final difference = dueDay.difference(today).inDays;
+
+    if (difference == 0) return 'Today';
+    if (difference == 1) return 'Tomorrow';
+    if (difference == -1) return 'Yesterday';
+
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+
+    final yearSuffix = dueDate.year == now.year ? '' : ' ${dueDate.year}';
+
+    return '${dueDate.day} ${months[dueDate.month - 1]}$yearSuffix';
   }
 
   Widget _buildMenuButton(BuildContext context) {

@@ -55,7 +55,7 @@ flutter_native_splash:
 
   android: true
   ios: true
-  web: true
+  web: false
 
   android_12:
     color: "#FFFFFF"

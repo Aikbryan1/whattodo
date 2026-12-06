@@ -341,22 +341,45 @@ class _TaskCardsListState extends State<TaskCardsList> {
     }
 
     if (widget.viewMode == TaskViewMode.grid) {
-      return GridView.builder(
-        padding: const EdgeInsets.only(bottom: 10),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 1.15,
-        ),
-        itemCount: widget.tasks.length,
-        itemBuilder: buildCard,
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final horizontalPadding = constraints.maxWidth > 720 ? 8.0 : 0.0;
+
+          return GridView.builder(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              0,
+              horizontalPadding,
+              100,
+            ),
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 240,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              mainAxisExtent: 200,
+            ),
+            itemCount: widget.tasks.length,
+            itemBuilder: buildCard,
+          );
+        },
       );
     }
 
-    return ListView.builder(
-      itemCount: widget.tasks.length,
-      itemBuilder: buildCard,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final horizontalPadding = constraints.maxWidth > 720 ? 8.0 : 0.0;
+
+        return ListView.builder(
+          padding: EdgeInsets.fromLTRB(
+            horizontalPadding,
+            0,
+            horizontalPadding,
+            100,
+          ),
+          itemCount: widget.tasks.length,
+          itemBuilder: buildCard,
+        );
+      },
     );
   }
 }

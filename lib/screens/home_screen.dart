@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -37,6 +39,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   static const String _filterKey = 'selected_task_filter';
+
+  static const double _contentMaxWidth = 900.0;
+
+  static const double _wideLayoutBreakpoint = 800.0;
 
   static const String _sectionKey = 'selected_app_section';
 
@@ -870,106 +876,131 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.surface,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+            child: AppBar(
+              backgroundColor: Theme.of(context).colorScheme.surface,
 
-        surfaceTintColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
 
-        scrolledUnderElevation: 0,
+              scrolledUnderElevation: 0,
 
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'WhatToDo',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 2),
-
-            Text(
-              currentSection.name[0].toUpperCase() +
-                  currentSection.name.substring(1),
-
-              style: const TextStyle(fontSize: 14),
-            ),
-          ],
-        ),
-
-        actions: currentSection == AppSection.settings
-            ? null
-            : [
-                IconButton(
-                  tooltip: taskViewMode == TaskViewMode.list
-                      ? 'Switch to grid view'
-                      : 'Switch to list view',
-                  onPressed: _toggleTaskViewMode,
-                  icon: Icon(
-                    taskViewMode == TaskViewMode.list
-                        ? Icons.grid_view
-                        : Icons.view_list,
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'WhatToDo',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
-                ),
-                StreamBuilder<User?>(
-                  stream: AuthService.instance.userChanges,
-                  builder: (context, snapshot) {
-                    final user =
-                        snapshot.data ?? AuthService.instance.currentUser;
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: IconButton(
-                        tooltip: 'Account',
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (context) => const AuthScreen(),
+
+                  const SizedBox(height: 2),
+
+                  Text(
+                    currentSection.name[0].toUpperCase() +
+                        currentSection.name.substring(1),
+
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+
+              actions: currentSection == AppSection.settings
+                  ? null
+                  : [
+                      IconButton(
+                        tooltip: taskViewMode == TaskViewMode.list
+                            ? 'Switch to grid view'
+                            : 'Switch to list view',
+                        onPressed: _toggleTaskViewMode,
+                        icon: Icon(
+                          taskViewMode == TaskViewMode.list
+                              ? Icons.grid_view
+                              : Icons.view_list,
+                        ),
+                      ),
+                      StreamBuilder<User?>(
+                        stream: AuthService.instance.userChanges,
+                        builder: (context, snapshot) {
+                          final user =
+                              snapshot.data ?? AuthService.instance.currentUser;
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              right:
+                                  MediaQuery.sizeOf(context).width >=
+                                      _wideLayoutBreakpoint
+                                  ? 16
+                                  : 8,
+                            ),
+                            child: IconButton(
+                              tooltip: 'Account',
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (context) => const AuthScreen(),
+                                  ),
+                                );
+                              },
+                              icon: ProfileAvatar(user: user, radius: 16),
                             ),
                           );
                         },
-                        icon: ProfileAvatar(user: user, radius: 16),
                       ),
-                    );
-                  },
-                ),
-              ],
+                    ],
+            ),
+          ),
+        ),
       ),
 
-      body: Column(
-        children: [
-          if (_localLoadError != null)
-            MaterialBanner(
-              content: Text(_localLoadError!),
-              actions: [
-                TextButton(onPressed: loadTasks, child: const Text('Retry')),
-              ],
-            ),
-          if (_uid != null)
-            ValueListenableBuilder<String>(
-              valueListenable: CloudTaskSyncService.instance.status,
-              builder: (context, message, _) => message.isEmpty
-                  ? const SizedBox.shrink()
-                  : Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 4,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(child: Text(message)),
-                          TextButton(
-                            onPressed: CloudTaskSyncService.instance.retry,
-                            child: const Text('Retry'),
-                          ),
-                        ],
-                      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+          child: Column(
+            children: [
+              if (_localLoadError != null)
+                MaterialBanner(
+                  content: Text(_localLoadError!),
+                  actions: [
+                    TextButton(
+                      onPressed: loadTasks,
+                      child: const Text('Retry'),
                     ),
-            ),
-          Expanded(
-            child: _localLoadError == null
-                ? buildCurrentSection()
-                : const SizedBox.shrink(),
+                  ],
+                ),
+              if (_uid != null)
+                ValueListenableBuilder<String>(
+                  valueListenable: CloudTaskSyncService.instance.status,
+                  builder: (context, message, _) => message.isEmpty
+                      ? const SizedBox.shrink()
+                      : Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 4,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(child: Text(message)),
+                              TextButton(
+                                onPressed: CloudTaskSyncService.instance.retry,
+                                child: const Text('Retry'),
+                              ),
+                            ],
+                          ),
+                        ),
+                ),
+              Expanded(
+                child: _localLoadError == null
+                    ? buildCurrentSection()
+                    : const SizedBox.shrink(),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
 
       floatingActionButton:
@@ -1020,7 +1051,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ],
       ),
 
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButtonLocation:
+          MediaQuery.sizeOf(context).width >= _wideLayoutBreakpoint
+          ? const _ContentEndFabLocation(_contentMaxWidth)
+          : FloatingActionButtonLocation.centerFloat,
     );
   }
 
@@ -1034,5 +1068,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
 
     super.dispose();
+  }
+}
+
+/// Floating action button location that anchors the FAB to the bottom-right of
+/// the width-constrained content column on wide screens, instead of the far
+/// right edge of the browser window.
+class _ContentEndFabLocation extends FloatingActionButtonLocation {
+  const _ContentEndFabLocation(this.contentMaxWidth);
+
+  final double contentMaxWidth;
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry geometry) {
+    final base = FloatingActionButtonLocation.endFloat.getOffset(geometry);
+
+    final fabWidth = geometry.floatingActionButtonSize.width;
+    final contentRight = (geometry.scaffoldSize.width + contentMaxWidth) / 2;
+    final desiredX = contentRight - fabWidth - 16.0;
+
+    return Offset(math.max(math.min(base.dx, desiredX), 16.0), base.dy);
   }
 }

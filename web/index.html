@@ -1,4 +1,6 @@
-<!DOCTYPE html><html><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -16,111 +18,147 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Organise your daily tasks with priorities, recurring schedules, favourites, cloud sync and reminders. Built with Flutter by Bryan Aikhenomian.">
+  <meta name="author" content="Bryan Aikhenomian">
   <meta name="google-signin-client_id"
         content="716870661516-96sejd8b0ieudsu1lmoknn348r4qk1gr.apps.googleusercontent.com">
+
+  <title>WhatToDo — Simple Task Management and Reminders</title>
+  <meta name="theme-color" content="#0B4FCC">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://getwhattodo.web.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WhatToDo">
+  <meta property="og:title" content="WhatToDo — Simple Task Management and Reminders">
+  <meta property="og:description" content="Organise your daily tasks with priorities, recurring schedules, favourites, cloud sync and reminders. Built with Flutter by Bryan Aikhenomian.">
+  <meta property="og:url" content="https://getwhattodo.web.app/">
+  <meta property="og:image" content="https://getwhattodo.web.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WhatToDo — Take Control of Your Day. Task lists with priorities, recurring schedules and completion indicators.">
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WhatToDo — Simple Task Management and Reminders">
+  <meta name="twitter:description" content="Organise your daily tasks with priorities, recurring schedules, favourites, cloud sync and reminders. Built with Flutter by Bryan Aikhenomian.">
+  <meta name="twitter:image" content="https://getwhattodo.web.app/og-image.png">
+  <meta name="twitter:image:alt" content="WhatToDo — Take Control of Your Day.">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WhatToDo",
+    "url": "https://getwhattodo.web.app/",
+    "image": "https://getwhattodo.web.app/og-image.png",
+    "description": "Organise your daily tasks with priorities, recurring schedules, favourites, cloud sync and reminders.",
+    "operatingSystem": "Web, Android",
+    "applicationCategory": "ProductivityApplication",
+    "author": {
+      "@type": "Person",
+      "name": "Bryan Aikhenomian",
+      "url": "https://github.com/Aikbryan1/whattodo"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Task lists with priorities",
+      "Recurring tasks",
+      "Favourites",
+      "Cloud sync",
+      "Reminders and notifications"
+    ]
+  }
+  </script>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="whattodo">
+  <meta name="apple-mobile-web-app-title" content="WhatToDo">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>whattodo</title>
   <link rel="manifest" href="manifest.json">
-  
-  
+
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
-  
-  
-  
-  
-  
-  
-  <style id="splash-screen-style">
+
+  <!--
+    Minimal boot loader shown while Flutter initializes. It matches the app's
+    light/dark backgrounds to avoid a white flash and is removed on the first
+    rendered Flutter frame. The branded splash image is intentionally skipped
+    on web; the Android launch splash is separate and unchanged.
+  -->
+  <style>
     html {
-      height: 100%
+      height: 100%;
     }
 
     body {
       margin: 0;
       min-height: 100%;
       background-color: #FFFFFF;
-          background-size: 100% 100%;
-    }
-
-    .center {
-      margin: 0;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      -ms-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%);
-    }
-
-    .contain {
-      display:block;
-      width:100%; height:100%;
-      object-fit: contain;
-    }
-
-    .stretch {
-      display:block;
-      width:100%; height:100%;
-    }
-
-    .cover {
-      display:block;
-      width:100%; height:100%;
-      object-fit: cover;
-    }
-
-    .bottom {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      -ms-transform: translate(-50%, 0);
-      transform: translate(-50%, 0);
-    }
-
-    .bottomLeft {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-    }
-
-    .bottomRight {
-      position: absolute;
-      bottom: 0;
-      right: 0;
     }
 
     @media (prefers-color-scheme: dark) {
       body {
         background-color: #121212;
-          }
+      }
+    }
+
+    #boot-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #boot-loader .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(11, 79, 204, 0.2);
+      border-top-color: #0B4FCC;
+      border-radius: 50%;
+      animation: wtd-spin 0.9s linear infinite;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #boot-loader .spinner {
+        border-color: rgba(255, 255, 255, 0.15);
+        border-top-color: #4D8BFF;
+      }
+    }
+
+    @keyframes wtd-spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
   </style>
-  <script id="splash-screen-script">
-    function removeSplashFromWeb() {
-      document.getElementById("splash")?.remove();
-      document.getElementById("splash-branding")?.remove();
-      document.body.style.background = "transparent";
-    }
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('boot-loader')?.remove();
+    });
+
+    setTimeout(function () {
+      document.getElementById('boot-loader')?.remove();
+    }, 15000);
   </script>
 </head>
 <body>
-  <picture id="splash">
-      <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
-      <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
-      <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
-  </picture>
-  
-  
-  
+  <div id="boot-loader">
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -130,6 +168,5 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async=""></script>
-
-
-</body></html>
+</body>
+</html>
